@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
+    //MARK: Properties
     @State private var isLaunching: Bool = true
     var body: some View {
         Group{
@@ -15,13 +16,15 @@ struct ContentView: View {
               LaunchDesign(isLaunching: $isLaunching)
                     
             }else{
-                VStack {
-                    Image(systemName: "globe")
-                        .imageScale(.large)
-                        .foregroundStyle(.tint)
-                    Text("Hello, world!")
+                ScrollView(.horizontal, showsIndicators: false){
+                    HStack(alignment: .center, spacing: 20) {
+                        ForEach(cardData) { item in
+                            CardView(cardData: item)
+                        }
+                    }
+                    .padding(20)
                 }
-                .padding()
+                
             }
         }
         
